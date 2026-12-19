@@ -363,8 +363,13 @@ Let's use bagged trees to predict the low response rate from the Census PDB exam
 ```{r}
 #| label: bagged-trees-pdb
 
+# fit the trees sequentially to avoid the 500 MiB limit on data sent to workers
 bagged_trees_mod <- bag_tree(cost_complexity = 0.001) |>
-  set_engine(engine = "rpart", times = 60) |>
+  set_engine(
+    engine = "rpart",
+    times = 60,
+    control = control_bag(allow_parallel = FALSE)
+  ) |>
   set_mode(mode = "regression") 
 
 bagged_trees_mod_wf <- workflow() |>
@@ -479,7 +484,7 @@ rf_rec <- recipe(non_return_rate ~ ., pdb_train) |>
 # we selected these hyperparameters with tuning and cross validation
 rf_mod <- rand_forest(
   trees = 200,
-  mtry = 11,
+  mtry = 15,
   min_n = 4
 ) |>
   set_mode(mode = "regression") |>
@@ -728,6 +733,9 @@ cl <- makeCluster(all_cores - 4L)
 # plan for parallelization
 plan(cluster, workers = cl)
 
+# raise the limit on data sent to each worker from 500 MiB to 3 GiB
+options(future.globals.maxSize = 3 * 1024^3)
+
 xgb_spec <- boost_tree(
   trees = 1000,
   tree_depth = tune(), min_n = tune(),
@@ -759,6 +767,10 @@ xgb_resamples <- tune_grid(
   grid = xgb_grid
 )
 
+# shut down the parallel workers
+plan(sequential)
+stopCluster(cl)
+
 collect_metrics(xgb_resamples)
 
 ```
@@ -769,12 +781,12 @@ collect_metrics(xgb_resamples)
 # hyperparameters selected with cross validation and tuning
 xgb_spec <- boost_tree(
   trees = 1000,
-  tree_depth = 12, 
-  min_n = 8,
-  loss_reduction = 0.00007778243,                     
-  sample_size = 0.7604136, 
-  mtry = 8,         
-  learn_rate = 0.01237174241                      
+  tree_depth = 10, 
+  min_n = 7,
+  loss_reduction = 0.0000534,                     
+  sample_size = 0.511, 
+  mtry = 9,         
+  learn_rate = 0.0182                      
 ) |>
   set_engine("xgboost") |>
   set_mode("regression")

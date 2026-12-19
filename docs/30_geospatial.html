@@ -922,24 +922,28 @@ in your R script or .Rprofile.</code></pre>
 <span id="cb19-3"><a href="#cb19-3"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"wmgeolab/rgeoboundaries"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <code>rgeoboundaries</code> package can provide boundaries for countries at different administrative division levels. For example, here we obtain the adm1 boundaries (the first subnational level) for Bangladesh. The <code>type</code> argument of the <code>geoboundaries()</code> function can be set to obtain a simplified version of the boundaries.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1"></a><span class="fu">library</span>(rgeoboundaries)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Registered S3 method overwritten by 'hoardr':
-  method           from
-  print.cache_info httr</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1"></a><span class="fu">library</span>(rgeoboundaries)</span>
+<span id="cb20-2"><a href="#cb20-2"></a></span>
+<span id="cb20-3"><a href="#cb20-3"></a>bangladesh <span class="ot">&lt;-</span> <span class="fu">geoboundaries</span>(</span>
+<span id="cb20-4"><a href="#cb20-4"></a>  <span class="at">country =</span> <span class="st">"Bangladesh"</span>,</span>
+<span id="cb20-5"><a href="#cb20-5"></a>  <span class="at">adm_lvl =</span> <span class="st">"adm1"</span>,</span>
+<span id="cb20-6"><a href="#cb20-6"></a>  <span class="at">type =</span> <span class="st">"SSCGS"</span> <span class="co"># Simplified Single Country Globally Standardized</span></span>
+<span id="cb20-7"><a href="#cb20-7"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1"></a>bangladesh <span class="ot">&lt;-</span> <span class="fu">geoboundaries</span>(</span>
-<span id="cb22-2"><a href="#cb22-2"></a>  <span class="at">country =</span> <span class="st">"Bangladesh"</span>, </span>
-<span id="cb22-3"><a href="#cb22-3"></a>  <span class="at">adm_lvl =</span> <span class="st">"adm1"</span>,</span>
-<span id="cb22-4"><a href="#cb22-4"></a>  <span class="at">type =</span> <span class="st">"SSCGS"</span> <span class="co"># Simplified Single Country Globally Standardized</span></span>
-<span id="cb22-5"><a href="#cb22-5"></a>) </span>
-<span id="cb22-6"><a href="#cb22-6"></a></span>
-<span id="cb22-7"><a href="#cb22-7"></a><span class="fu">ggplot</span>(<span class="at">data =</span> bangladesh) <span class="sc">+</span></span>
-<span id="cb22-8"><a href="#cb22-8"></a>  <span class="fu">geom_sf</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>As of December 2026, <code>geoboundaries()</code> returns an error because the geoBoundaries download files changed. Instead, we can pull the same simplified boundaries directly from the geoBoundaries API. In the URL, <code>BGD</code> is the ISO code for Bangladesh and <code>ADM1</code> is the administrative level.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1"></a>metadata <span class="ot">&lt;-</span> jsonlite<span class="sc">::</span><span class="fu">fromJSON</span>(</span>
+<span id="cb21-2"><a href="#cb21-2"></a>  <span class="st">"https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM1/"</span></span>
+<span id="cb21-3"><a href="#cb21-3"></a>)</span>
+<span id="cb21-4"><a href="#cb21-4"></a></span>
+<span id="cb21-5"><a href="#cb21-5"></a>bangladesh <span class="ot">&lt;-</span> <span class="fu">st_read</span>(metadata<span class="sc">$</span>simplifiedGeometryGeoJSON, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb21-6"><a href="#cb21-6"></a></span>
+<span id="cb21-7"><a href="#cb21-7"></a><span class="fu">ggplot</span>(<span class="at">data =</span> bangladesh) <span class="sc">+</span></span>
+<span id="cb21-8"><a href="#cb21-8"></a>  <span class="fu">geom_sf</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="30_geospatial_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="30_geospatial_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -959,12 +963,12 @@ in your R script or .Rprofile.</code></pre>
 <li>Copy the below code into your script to read in <code>aiddata_bangladesh.csv</code> with read_csv().</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1"></a>aiddata <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
-<span id="cb23-2"><a href="#cb23-2"></a>  <span class="fu">paste0</span>(</span>
-<span id="cb23-3"><a href="#cb23-3"></a>    <span class="st">"https://raw.githubusercontent.com/awunderground/awunderground-data/"</span>,</span>
-<span id="cb23-4"><a href="#cb23-4"></a>    <span class="st">"main/aiddata/aiddata_bangladesh.csv"</span></span>
-<span id="cb23-5"><a href="#cb23-5"></a>    )</span>
-<span id="cb23-6"><a href="#cb23-6"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1"></a>aiddata <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb22-2"><a href="#cb22-2"></a>  <span class="fu">paste0</span>(</span>
+<span id="cb22-3"><a href="#cb22-3"></a>    <span class="st">"https://raw.githubusercontent.com/awunderground/awunderground-data/"</span>,</span>
+<span id="cb22-4"><a href="#cb22-4"></a>    <span class="st">"main/aiddata/aiddata_bangladesh.csv"</span></span>
+<span id="cb22-5"><a href="#cb22-5"></a>    )</span>
+<span id="cb22-6"><a href="#cb22-6"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Rows: 2648 Columns: 21
 ── Column specification ────────────────────────────────────────────────────────
@@ -991,17 +995,17 @@ dbl  (6): precision_code, geoname_id, latitude, longitude, location_class, g...
 <p><code>library(tidycensus)</code> sometimes requires the same Census API Key we used in the API tutorial (<a href="https://api.census.gov/data/key_signup.html">sign up here</a>). You should be able to install your API key into your version of R with <code>census_api_key("your-key-string", install = TRUE)</code>. To obtain your keystring, you can use <code>library(dotenv)</code> and <code>Sys.getenv(&lt;key name in .env file&gt;)</code>.</p>
 <p><code>library(tidycensus)</code> has two big differences from <code>library(tigris)</code>: 1. it can pull Census data with the geographic data, and 2. it only provides cartographic boundary files that are smaller and quicker to load and more familiar than TIGER/Line shapefiles by default.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1"></a><span class="fu">library</span>(tidycensus)</span>
-<span id="cb25-2"><a href="#cb25-2"></a></span>
-<span id="cb25-3"><a href="#cb25-3"></a>dc_income <span class="ot">&lt;-</span> <span class="fu">get_acs</span>(</span>
-<span id="cb25-4"><a href="#cb25-4"></a>  <span class="at">geography =</span> <span class="st">"tract"</span>, </span>
-<span id="cb25-5"><a href="#cb25-5"></a>  <span class="at">variables =</span> <span class="st">"B19013_001"</span>, </span>
-<span id="cb25-6"><a href="#cb25-6"></a>  <span class="at">state =</span> <span class="st">"DC"</span>, </span>
-<span id="cb25-7"><a href="#cb25-7"></a>  <span class="at">county =</span> <span class="st">"District of Columbia"</span>, </span>
-<span id="cb25-8"><a href="#cb25-8"></a>  <span class="at">geometry =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb25-9"><a href="#cb25-9"></a>  <span class="at">year =</span> <span class="dv">2019</span>,</span>
-<span id="cb25-10"><a href="#cb25-10"></a>  <span class="at">progress =</span> <span class="cn">FALSE</span></span>
-<span id="cb25-11"><a href="#cb25-11"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1"></a><span class="fu">library</span>(tidycensus)</span>
+<span id="cb24-2"><a href="#cb24-2"></a></span>
+<span id="cb24-3"><a href="#cb24-3"></a>dc_income <span class="ot">&lt;-</span> <span class="fu">get_acs</span>(</span>
+<span id="cb24-4"><a href="#cb24-4"></a>  <span class="at">geography =</span> <span class="st">"tract"</span>, </span>
+<span id="cb24-5"><a href="#cb24-5"></a>  <span class="at">variables =</span> <span class="st">"B19013_001"</span>, </span>
+<span id="cb24-6"><a href="#cb24-6"></a>  <span class="at">state =</span> <span class="st">"DC"</span>, </span>
+<span id="cb24-7"><a href="#cb24-7"></a>  <span class="at">county =</span> <span class="st">"District of Columbia"</span>, </span>
+<span id="cb24-8"><a href="#cb24-8"></a>  <span class="at">geometry =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb24-9"><a href="#cb24-9"></a>  <span class="at">year =</span> <span class="dv">2019</span>,</span>
+<span id="cb24-10"><a href="#cb24-10"></a>  <span class="at">progress =</span> <span class="cn">FALSE</span></span>
+<span id="cb24-11"><a href="#cb24-11"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Getting data from the 2015-2019 5-year ACS</code></pre>
 </div>
@@ -1025,7 +1029,7 @@ dbl  (6): precision_code, geoname_id, latitude, longitude, location_class, g...
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="30_geospatial_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="480"></p>
+<p><img src="30_geospatial_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="480"></p>
 </figure>
 </div>
 </div>
@@ -1183,12 +1187,12 @@ Figure&nbsp;26.3: State Planes
 <h4 class="anchored" data-anchor-id="librarycrsuggest"><code>library(crsuggest)</code></h4>
 <p><a href="https://github.com/walkerke/crsuggest"><code>library(crsuggest)</code></a> can simplify the process of picking a CRS.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1"></a><span class="fu">library</span>(crsuggest)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1"></a><span class="fu">library</span>(crsuggest)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Using the EPSG Dataset v10.019, a product of the International Association of Oil &amp; Gas Producers. 
 Please view the terms of use at https://epsg.org/terms-of-use.html.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1"></a><span class="fu">suggest_crs</span>(amtrak_stations)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1"></a><span class="fu">suggest_crs</span>(amtrak_stations)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 6
    crs_code crs_name                        crs_type crs_gcs crs_units crs_proj4
@@ -1204,10 +1208,10 @@ Please view the terms of use at https://epsg.org/terms-of-use.html.</code></pre>
  9 6922     NAD83 / Kansas LCC              project…    4269 m         +proj=lc…
 10 6467     NAD83(2011) / Kansas North (ft… project…    6318 us-ft     +proj=lc…</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1"></a>virginia_stations <span class="ot">&lt;-</span> amtrak_stations <span class="sc">|&gt;</span></span>
-<span id="cb34-2"><a href="#cb34-2"></a>  <span class="fu">filter</span>(state <span class="sc">==</span> <span class="st">"VA"</span>)</span>
-<span id="cb34-3"><a href="#cb34-3"></a></span>
-<span id="cb34-4"><a href="#cb34-4"></a><span class="fu">suggest_crs</span>(virginia_stations)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1"></a>virginia_stations <span class="ot">&lt;-</span> amtrak_stations <span class="sc">|&gt;</span></span>
+<span id="cb33-2"><a href="#cb33-2"></a>  <span class="fu">filter</span>(state <span class="sc">==</span> <span class="st">"VA"</span>)</span>
+<span id="cb33-3"><a href="#cb33-3"></a></span>
+<span id="cb33-4"><a href="#cb33-4"></a><span class="fu">suggest_crs</span>(virginia_stations)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 6
    crs_code crs_name                        crs_type crs_gcs crs_units crs_proj4
@@ -1240,7 +1244,7 @@ Please view the terms of use at https://epsg.org/terms-of-use.html.</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="30_geospatial_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="30_geospatial_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1273,24 +1277,24 @@ Please view the terms of use at https://epsg.org/terms-of-use.html.</code></pre>
 <h3 data-number="26.7.1" class="anchored" data-anchor-id="aggregation"><span class="header-section-number">26.7.1</span> Aggregation</h3>
 <p>Sometimes we want to aggregate smaller geographies into larger geographies. This is simple with a <code>group_by()</code> and <code>summarize()</code> workflow. Suppose we want to combine North Dakota and South Dakota into Dakota.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1"></a><span class="co"># states to combine</span></span>
-<span id="cb36-2"><a href="#cb36-2"></a>dmv_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"South Dakota"</span>, <span class="st">"North Dakota"</span>)</span>
-<span id="cb36-3"><a href="#cb36-3"></a></span>
-<span id="cb36-4"><a href="#cb36-4"></a><span class="co"># add a projection</span></span>
-<span id="cb36-5"><a href="#cb36-5"></a>states <span class="ot">&lt;-</span> states <span class="sc">|&gt;</span></span>
-<span id="cb36-6"><a href="#cb36-6"></a>  <span class="fu">st_transform</span>(<span class="at">crs =</span> <span class="dv">5070</span>)</span>
-<span id="cb36-7"><a href="#cb36-7"></a></span>
-<span id="cb36-8"><a href="#cb36-8"></a><span class="co"># aggregate states and make a map</span></span>
-<span id="cb36-9"><a href="#cb36-9"></a>states <span class="sc">|&gt;</span></span>
-<span id="cb36-10"><a href="#cb36-10"></a>  <span class="fu">mutate</span>(<span class="at">new_NAME =</span> <span class="fu">if_else</span>(NAME <span class="sc">%in%</span> dmv_names, <span class="st">"Dakota"</span>, NAME)) <span class="sc">|&gt;</span></span>
-<span id="cb36-11"><a href="#cb36-11"></a>  <span class="fu">group_by</span>(new_NAME) <span class="sc">|&gt;</span></span>
-<span id="cb36-12"><a href="#cb36-12"></a>  <span class="fu">summarize</span>() <span class="sc">|&gt;</span></span>
-<span id="cb36-13"><a href="#cb36-13"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb36-14"><a href="#cb36-14"></a>  <span class="fu">geom_sf</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1"></a><span class="co"># states to combine</span></span>
+<span id="cb35-2"><a href="#cb35-2"></a>dmv_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"South Dakota"</span>, <span class="st">"North Dakota"</span>)</span>
+<span id="cb35-3"><a href="#cb35-3"></a></span>
+<span id="cb35-4"><a href="#cb35-4"></a><span class="co"># add a projection</span></span>
+<span id="cb35-5"><a href="#cb35-5"></a>states <span class="ot">&lt;-</span> states <span class="sc">|&gt;</span></span>
+<span id="cb35-6"><a href="#cb35-6"></a>  <span class="fu">st_transform</span>(<span class="at">crs =</span> <span class="dv">5070</span>)</span>
+<span id="cb35-7"><a href="#cb35-7"></a></span>
+<span id="cb35-8"><a href="#cb35-8"></a><span class="co"># aggregate states and make a map</span></span>
+<span id="cb35-9"><a href="#cb35-9"></a>states <span class="sc">|&gt;</span></span>
+<span id="cb35-10"><a href="#cb35-10"></a>  <span class="fu">mutate</span>(<span class="at">new_NAME =</span> <span class="fu">if_else</span>(NAME <span class="sc">%in%</span> dmv_names, <span class="st">"Dakota"</span>, NAME)) <span class="sc">|&gt;</span></span>
+<span id="cb35-11"><a href="#cb35-11"></a>  <span class="fu">group_by</span>(new_NAME) <span class="sc">|&gt;</span></span>
+<span id="cb35-12"><a href="#cb35-12"></a>  <span class="fu">summarize</span>() <span class="sc">|&gt;</span></span>
+<span id="cb35-13"><a href="#cb35-13"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb35-14"><a href="#cb35-14"></a>  <span class="fu">geom_sf</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="30_geospatial_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="30_geospatial_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1302,29 +1306,29 @@ Please view the terms of use at https://epsg.org/terms-of-use.html.</code></pre>
 <p><code>st_join()</code> performs a left spatial join in R. <code>st_intersects</code> means observations will join if the geographies in <code>x</code> touch the geographies in <code>y</code>. The <code>sf</code> package offers a number of different geometric confirmations that can be used for spatial joins, such as <code>st_covered_by</code> (identifies if <code>x</code> is completely within <code>y</code>), <code>st_is_within_distance</code> (identifies if <code>x</code> is within a specified distance of <code>y</code>) and many more. The <a href="https://github.com/rstudio/cheatsheets/blob/main/sf.pdf">sf cheat sheet</a> provides a good outline of the different options.</p>
 <p>Suppose we want to count the number of Amtrak stations in each state.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1"></a><span class="co"># set Amtrak CRS to 5070 to match the states data</span></span>
-<span id="cb37-2"><a href="#cb37-2"></a>amtrak_stations <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(amtrak_stations, <span class="at">crs =</span> <span class="dv">5070</span>)</span>
-<span id="cb37-3"><a href="#cb37-3"></a></span>
-<span id="cb37-4"><a href="#cb37-4"></a><span class="co"># dimension before join</span></span>
-<span id="cb37-5"><a href="#cb37-5"></a><span class="fu">dim</span>(amtrak_stations)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1"></a><span class="co"># set Amtrak CRS to 5070 to match the states data</span></span>
+<span id="cb36-2"><a href="#cb36-2"></a>amtrak_stations <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(amtrak_stations, <span class="at">crs =</span> <span class="dv">5070</span>)</span>
+<span id="cb36-3"><a href="#cb36-3"></a></span>
+<span id="cb36-4"><a href="#cb36-4"></a><span class="co"># dimension before join</span></span>
+<span id="cb36-5"><a href="#cb36-5"></a><span class="fu">dim</span>(amtrak_stations)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1096   12</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1"></a><span class="co"># spatial join using intersection</span></span>
-<span id="cb39-2"><a href="#cb39-2"></a>amtrak <span class="ot">&lt;-</span> <span class="fu">st_join</span>(states, amtrak_stations, <span class="at">join =</span> st_intersects)</span>
-<span id="cb39-3"><a href="#cb39-3"></a></span>
-<span id="cb39-4"><a href="#cb39-4"></a><span class="co"># dimension after join -- lose international stations</span></span>
-<span id="cb39-5"><a href="#cb39-5"></a><span class="fu">dim</span>(amtrak)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1"></a><span class="co"># spatial join using intersection</span></span>
+<span id="cb38-2"><a href="#cb38-2"></a>amtrak <span class="ot">&lt;-</span> <span class="fu">st_join</span>(states, amtrak_stations, <span class="at">join =</span> st_intersects)</span>
+<span id="cb38-3"><a href="#cb38-3"></a></span>
+<span id="cb38-4"><a href="#cb38-4"></a><span class="co"># dimension after join -- lose international stations</span></span>
+<span id="cb38-5"><a href="#cb38-5"></a><span class="fu">dim</span>(amtrak)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1080   21</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1"></a><span class="co"># count the number of stations per state</span></span>
-<span id="cb41-2"><a href="#cb41-2"></a>amtrak <span class="sc">|&gt;</span></span>
-<span id="cb41-3"><a href="#cb41-3"></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span> <span class="co"># converting from sf to tibble speeds calculations</span></span>
-<span id="cb41-4"><a href="#cb41-4"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(stationnam)) <span class="sc">|&gt;</span> <span class="co"># drop states with no stations</span></span>
-<span id="cb41-5"><a href="#cb41-5"></a>  <span class="fu">group_by</span>(NAME) <span class="sc">|&gt;</span></span>
-<span id="cb41-6"><a href="#cb41-6"></a>  <span class="fu">summarize</span>(<span class="at">number_of_stations =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb41-7"><a href="#cb41-7"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(number_of_stations))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1"></a><span class="co"># count the number of stations per state</span></span>
+<span id="cb40-2"><a href="#cb40-2"></a>amtrak <span class="sc">|&gt;</span></span>
+<span id="cb40-3"><a href="#cb40-3"></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span> <span class="co"># converting from sf to tibble speeds calculations</span></span>
+<span id="cb40-4"><a href="#cb40-4"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(stationnam)) <span class="sc">|&gt;</span> <span class="co"># drop states with no stations</span></span>
+<span id="cb40-5"><a href="#cb40-5"></a>  <span class="fu">group_by</span>(NAME) <span class="sc">|&gt;</span></span>
+<span id="cb40-6"><a href="#cb40-6"></a>  <span class="fu">summarize</span>(<span class="at">number_of_stations =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb40-7"><a href="#cb40-7"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(number_of_stations))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 48 × 2
    NAME         number_of_stations
@@ -1348,24 +1352,24 @@ Please view the terms of use at https://epsg.org/terms-of-use.html.</code></pre>
 <p>Adding buffers to points, lines, and polygons is useful for counting shapes near other shapes. For instance, we may want to count the number of housing units within 500 meters of a metro station or the number of schools more than 5 miles from a fire station.</p>
 <p>Suppose we want to count the number of Amtrak stations within 5 kilometers of each Amtrak station. We can buffer the Amtrak station points, join the unbuffered data to the buffered data, and then count.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1"></a><span class="co"># add a buffer of 5 kilometers to each station</span></span>
-<span id="cb43-2"><a href="#cb43-2"></a><span class="co"># the units package is useful for setting buffers with different units</span></span>
-<span id="cb43-3"><a href="#cb43-3"></a>amtrak_stations_buffered <span class="ot">&lt;-</span> <span class="fu">st_buffer</span>(</span>
-<span id="cb43-4"><a href="#cb43-4"></a>  amtrak_stations, </span>
-<span id="cb43-5"><a href="#cb43-5"></a>  <span class="at">dist =</span> units<span class="sc">::</span><span class="fu">set_units</span>(<span class="dv">5</span>, <span class="st">"km"</span>)</span>
-<span id="cb43-6"><a href="#cb43-6"></a>)</span>
-<span id="cb43-7"><a href="#cb43-7"></a></span>
-<span id="cb43-8"><a href="#cb43-8"></a><span class="co"># spatial join the unbuffered shapes to the buffer shapes</span></span>
-<span id="cb43-9"><a href="#cb43-9"></a>amtrak_stations_joined <span class="ot">&lt;-</span> <span class="fu">st_join</span>(</span>
-<span id="cb43-10"><a href="#cb43-10"></a>  amtrak_stations_buffered,</span>
-<span id="cb43-11"><a href="#cb43-11"></a>  amtrak_stations, </span>
-<span id="cb43-12"><a href="#cb43-12"></a>  <span class="at">join =</span> st_intersects</span>
-<span id="cb43-13"><a href="#cb43-13"></a>)</span>
-<span id="cb43-14"><a href="#cb43-14"></a></span>
-<span id="cb43-15"><a href="#cb43-15"></a><span class="co"># count the station names</span></span>
-<span id="cb43-16"><a href="#cb43-16"></a>amtrak_stations_joined <span class="sc">|&gt;</span></span>
-<span id="cb43-17"><a href="#cb43-17"></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
-<span id="cb43-18"><a href="#cb43-18"></a>  <span class="fu">count</span>(stationnam.x, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1"></a><span class="co"># add a buffer of 5 kilometers to each station</span></span>
+<span id="cb42-2"><a href="#cb42-2"></a><span class="co"># the units package is useful for setting buffers with different units</span></span>
+<span id="cb42-3"><a href="#cb42-3"></a>amtrak_stations_buffered <span class="ot">&lt;-</span> <span class="fu">st_buffer</span>(</span>
+<span id="cb42-4"><a href="#cb42-4"></a>  amtrak_stations, </span>
+<span id="cb42-5"><a href="#cb42-5"></a>  <span class="at">dist =</span> units<span class="sc">::</span><span class="fu">set_units</span>(<span class="dv">5</span>, <span class="st">"km"</span>)</span>
+<span id="cb42-6"><a href="#cb42-6"></a>)</span>
+<span id="cb42-7"><a href="#cb42-7"></a></span>
+<span id="cb42-8"><a href="#cb42-8"></a><span class="co"># spatial join the unbuffered shapes to the buffer shapes</span></span>
+<span id="cb42-9"><a href="#cb42-9"></a>amtrak_stations_joined <span class="ot">&lt;-</span> <span class="fu">st_join</span>(</span>
+<span id="cb42-10"><a href="#cb42-10"></a>  amtrak_stations_buffered,</span>
+<span id="cb42-11"><a href="#cb42-11"></a>  amtrak_stations, </span>
+<span id="cb42-12"><a href="#cb42-12"></a>  <span class="at">join =</span> st_intersects</span>
+<span id="cb42-13"><a href="#cb42-13"></a>)</span>
+<span id="cb42-14"><a href="#cb42-14"></a></span>
+<span id="cb42-15"><a href="#cb42-15"></a><span class="co"># count the station names</span></span>
+<span id="cb42-16"><a href="#cb42-16"></a>amtrak_stations_joined <span class="sc">|&gt;</span></span>
+<span id="cb42-17"><a href="#cb42-17"></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb42-18"><a href="#cb42-18"></a>  <span class="fu">count</span>(stationnam.x, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1,007 × 2
    stationnam.x                   n
@@ -1401,20 +1405,20 @@ Figure&nbsp;26.4: Haversine Distance
 </div>
 <p>Suppose we want to find the closest and furthest Amtrak stations from Washington DC’s Union Station.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1"></a><span class="co"># create a data frame with just Union Station</span></span>
-<span id="cb45-2"><a href="#cb45-2"></a>union_station <span class="ot">&lt;-</span> amtrak_stations <span class="sc">|&gt;</span></span>
-<span id="cb45-3"><a href="#cb45-3"></a>  <span class="fu">filter</span>(state <span class="sc">==</span> <span class="st">"DC"</span>)</span>
-<span id="cb45-4"><a href="#cb45-4"></a></span>
-<span id="cb45-5"><a href="#cb45-5"></a>no_union_station <span class="ot">&lt;-</span> amtrak_stations <span class="sc">|&gt;</span></span>
-<span id="cb45-6"><a href="#cb45-6"></a>  <span class="fu">filter</span>(state <span class="sc">!=</span> <span class="st">"DC"</span>) </span>
-<span id="cb45-7"><a href="#cb45-7"></a></span>
-<span id="cb45-8"><a href="#cb45-8"></a><span class="co"># calculate the distance from Union Station to all other stations</span></span>
-<span id="cb45-9"><a href="#cb45-9"></a>amtrak_distances <span class="ot">&lt;-</span> <span class="fu">st_distance</span>(union_station, no_union_station)</span>
-<span id="cb45-10"><a href="#cb45-10"></a></span>
-<span id="cb45-11"><a href="#cb45-11"></a><span class="co"># find the closest station</span></span>
-<span id="cb45-12"><a href="#cb45-12"></a>no_union_station <span class="sc">|&gt;</span></span>
-<span id="cb45-13"><a href="#cb45-13"></a>  <span class="fu">slice</span>(<span class="fu">which.min</span>(amtrak_distances)) <span class="sc">|&gt;</span></span>
-<span id="cb45-14"><a href="#cb45-14"></a>  <span class="fu">select</span>(stationnam, city)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1"></a><span class="co"># create a data frame with just Union Station</span></span>
+<span id="cb44-2"><a href="#cb44-2"></a>union_station <span class="ot">&lt;-</span> amtrak_stations <span class="sc">|&gt;</span></span>
+<span id="cb44-3"><a href="#cb44-3"></a>  <span class="fu">filter</span>(state <span class="sc">==</span> <span class="st">"DC"</span>)</span>
+<span id="cb44-4"><a href="#cb44-4"></a></span>
+<span id="cb44-5"><a href="#cb44-5"></a>no_union_station <span class="ot">&lt;-</span> amtrak_stations <span class="sc">|&gt;</span></span>
+<span id="cb44-6"><a href="#cb44-6"></a>  <span class="fu">filter</span>(state <span class="sc">!=</span> <span class="st">"DC"</span>) </span>
+<span id="cb44-7"><a href="#cb44-7"></a></span>
+<span id="cb44-8"><a href="#cb44-8"></a><span class="co"># calculate the distance from Union Station to all other stations</span></span>
+<span id="cb44-9"><a href="#cb44-9"></a>amtrak_distances <span class="ot">&lt;-</span> <span class="fu">st_distance</span>(union_station, no_union_station)</span>
+<span id="cb44-10"><a href="#cb44-10"></a></span>
+<span id="cb44-11"><a href="#cb44-11"></a><span class="co"># find the closest station</span></span>
+<span id="cb44-12"><a href="#cb44-12"></a>no_union_station <span class="sc">|&gt;</span></span>
+<span id="cb44-13"><a href="#cb44-13"></a>  <span class="fu">slice</span>(<span class="fu">which.min</span>(amtrak_distances)) <span class="sc">|&gt;</span></span>
+<span id="cb44-14"><a href="#cb44-14"></a>  <span class="fu">select</span>(stationnam, city)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Simple feature collection with 1 feature and 2 fields
 Geometry type: POINT
@@ -1424,10 +1428,10 @@ Projected CRS: NAD83 / Conus Albers
       stationnam       city                geometry
 1 Alexandria, VA Alexandria POINT (1618448 1915016)</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1"></a><span class="co"># find the farthest station</span></span>
-<span id="cb47-2"><a href="#cb47-2"></a>no_union_station <span class="sc">|&gt;</span></span>
-<span id="cb47-3"><a href="#cb47-3"></a>  <span class="fu">slice</span>(<span class="fu">which.max</span>(amtrak_distances)) <span class="sc">|&gt;</span></span>
-<span id="cb47-4"><a href="#cb47-4"></a>  <span class="fu">select</span>(stationnam, city)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1"></a><span class="co"># find the farthest station</span></span>
+<span id="cb46-2"><a href="#cb46-2"></a>no_union_station <span class="sc">|&gt;</span></span>
+<span id="cb46-3"><a href="#cb46-3"></a>  <span class="fu">slice</span>(<span class="fu">which.max</span>(amtrak_distances)) <span class="sc">|&gt;</span></span>
+<span id="cb46-4"><a href="#cb46-4"></a>  <span class="fu">select</span>(stationnam, city)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Simple feature collection with 1 feature and 2 fields
 Geometry type: POINT
