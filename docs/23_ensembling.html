@@ -585,11 +585,11 @@ window.Quarto = {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a>pdb_small <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"pdb_small.csv"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Rows: 69650 Columns: 26
+<pre><code>Rows: 70619 Columns: 29
 ── Column specification ────────────────────────────────────────────────────────
 Delimiter: ","
 chr  (2): State_name, County_name
-dbl (24): Low_Response_Score, non_return_rate, Renter_Occp_HU_ACS_13_17, Pop...
+dbl (27): Low_Response_Score, non_return_rate, pct_Renter_Occp_HU_ACS_13_17,...
 
 ℹ Use `spec()` to retrieve the full column specification for this data.
 ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
@@ -632,8 +632,8 @@ dbl (24): Low_Response_Score, non_return_rate, Renter_Occp_HU_ACS_13_17, Pop...
 <pre><code># A tibble: 2 × 6
   .metric .estimator  mean     n std_err .config             
   &lt;chr&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;               
-1 rmse    standard   5.33      5 0.0580  Preprocessor1_Model1
-2 rsq     standard   0.485     5 0.00906 Preprocessor1_Model1</code></pre>
+1 rmse    standard   4.76      5 0.0411  Preprocessor1_Model1
+2 rsq     standard   0.586     5 0.00242 Preprocessor1_Model1</code></pre>
 </div>
 </div>
 <p>We can use <code>last_fit()</code> to fit the model to all of the training data and <code>extract_fit_parsnip()</code> to examine the estimated coefficients.</p>
@@ -649,30 +649,32 @@ Call:
 stats::lm(formula = ..y ~ ., data = data)
 
 Coefficients:
-                (Intercept)     Renter_Occp_HU_ACS_13_17  
-               25.852142128                  0.000527581  
-        Pop_18_24_ACS_13_17       Female_No_HB_ACS_13_17  
-                0.001415666                  0.000738697  
-   NH_White_alone_ACS_13_17         Pop_65plus_ACS_13_17  
-               -0.000940139                 -0.001967564  
-Rel_Child_Under_6_ACS_13_17              Males_ACS_13_17  
-                0.001897582                  0.000884922  
- MrdCple_Fmly_HHD_ACS_13_17          Pop_25_44_ACS_13_17  
-               -0.002668457                  0.001216952  
- Tot_Vacant_Units_ACS_13_17            College_ACS_13_17  
-                0.002089677                 -0.000344927  
-      Med_HHD_Inc_ACS_13_17          Pop_45_64_ACS_13_17  
-               -0.000097679                  0.001730143  
-     HHD_Moved_in_ACS_13_17           Hispanic_ACS_13_17  
-                0.003871744                 -0.000371730  
-      Single_Unit_ACS_13_17    Diff_HU_1yr_Ago_ACS_13_17  
-               -0.002632994                 -0.000848577  
-         Pop_5_17_ACS_13_17       NH_Blk_alone_ACS_13_17  
-                0.001696031                  0.000546687  
-    Sngl_Prns_HHD_ACS_13_17        Not_HS_Grad_ACS_13_17  
-               -0.004322504                 -0.000210310  
-  Med_House_Value_ACS_13_17  
-                0.000009283  </code></pre>
+                  (Intercept)   pct_Renter_Occp_HU_ACS_13_17  
+                 35.128668506                    0.028052644  
+      pct_Pop_18_24_ACS_13_17     pct_Female_No_HB_ACS_13_17  
+                 -0.027207158                   -0.007984313  
+ pct_NH_White_alone_ACS_13_17       pct_Pop_65plus_ACS_13_17  
+                 -0.067873039                   -0.258315219  
+    pct_Rel_Under_6_ACS_13_17            pct_Males_ACS_13_17  
+                 -0.015778422                    0.014350340  
+    pct_MrdCple_HHD_ACS_13_17        pct_Pop_25_44_ACS_13_17  
+                 -0.056319519                   -0.038812932  
+   pct_Vacant_Units_ACS_13_17          pct_College_ACS_13_17  
+                  0.089260132                   -0.070739246  
+        Med_HHD_Inc_ACS_13_17        pct_Pop_45_64_ACS_13_17  
+                 -0.000007750                   -0.081571049  
+avg_Tot_Prns_in_HHD_ACS_13_17  pct_Prs_Blw_Pov_Lev_ACS_13_17  
+                  2.147558752                    0.026878889  
+   pct_HHD_Moved_in_ACS_13_17         pct_Hispanic_ACS_13_17  
+                  0.023793496                   -0.027029239  
+    pct_Single_Unit_ACS_13_17                    pop_density  
+                 -0.072087246                   -0.000012714  
+pct_Diff_HU_1yr_Ago_ACS_13_17         pct_Pop_5_17_ACS_13_17  
+                 -0.026109043                   -0.078391121  
+   pct_NH_Blk_alone_ACS_13_17    pct_Sngl_Prns_HHD_ACS_13_17  
+                 -0.003796991                   -0.001364492  
+    pct_Not_HS_Grad_ACS_13_17      Med_House_Value_ACS_13_17  
+                 -0.023455809                    0.000003945  </code></pre>
 </div>
 </div>
 </section>
@@ -703,8 +705,8 @@ Rel_Child_Under_6_ACS_13_17              Males_ACS_13_17
 <pre><code># A tibble: 2 × 6
   .metric .estimator  mean     n std_err .config             
   &lt;chr&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;               
-1 rmse    standard   5.30      5 0.0334  Preprocessor1_Model1
-2 rsq     standard   0.490     5 0.00384 Preprocessor1_Model1</code></pre>
+1 rmse    standard   5.03      5 0.0389  Preprocessor1_Model1
+2 rsq     standard   0.538     5 0.00206 Preprocessor1_Model1</code></pre>
 </div>
 </div>
 </section>
@@ -892,24 +894,29 @@ Rel_Child_Under_6_ACS_13_17              Males_ACS_13_17
 </div>
 <p>Let’s use bagged trees to predict the low response rate from the Census PDB example.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a>bagged_trees_mod <span class="ot">&lt;-</span> <span class="fu">bag_tree</span>(<span class="at">cost_complexity =</span> <span class="fl">0.001</span>) <span class="sc">|&gt;</span></span>
-<span id="cb17-2"><a href="#cb17-2"></a>  <span class="fu">set_engine</span>(<span class="at">engine =</span> <span class="st">"rpart"</span>, <span class="at">times =</span> <span class="dv">60</span>) <span class="sc">|&gt;</span></span>
-<span id="cb17-3"><a href="#cb17-3"></a>  <span class="fu">set_mode</span>(<span class="at">mode =</span> <span class="st">"regression"</span>) </span>
-<span id="cb17-4"><a href="#cb17-4"></a></span>
-<span id="cb17-5"><a href="#cb17-5"></a>bagged_trees_mod_wf <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span></span>
-<span id="cb17-6"><a href="#cb17-6"></a>  <span class="fu">add_recipe</span>(<span class="at">recipe =</span> dt_rec) <span class="sc">|&gt;</span></span>
-<span id="cb17-7"><a href="#cb17-7"></a>  <span class="fu">add_model</span>(<span class="at">spec =</span> bagged_trees_mod)</span>
-<span id="cb17-8"><a href="#cb17-8"></a></span>
-<span id="cb17-9"><a href="#cb17-9"></a>bagged_trees_resamples <span class="ot">&lt;-</span> bagged_trees_mod_wf <span class="sc">|&gt;</span></span>
-<span id="cb17-10"><a href="#cb17-10"></a>  <span class="fu">fit_resamples</span>(<span class="at">resamples =</span> pdb_folds)</span>
-<span id="cb17-11"><a href="#cb17-11"></a></span>
-<span id="cb17-12"><a href="#cb17-12"></a><span class="fu">collect_metrics</span>(bagged_trees_resamples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a><span class="co"># fit the trees sequentially to avoid the 500 MiB limit on data sent to workers</span></span>
+<span id="cb17-2"><a href="#cb17-2"></a>bagged_trees_mod <span class="ot">&lt;-</span> <span class="fu">bag_tree</span>(<span class="at">cost_complexity =</span> <span class="fl">0.001</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3"></a>  <span class="fu">set_engine</span>(</span>
+<span id="cb17-4"><a href="#cb17-4"></a>    <span class="at">engine =</span> <span class="st">"rpart"</span>,</span>
+<span id="cb17-5"><a href="#cb17-5"></a>    <span class="at">times =</span> <span class="dv">60</span>,</span>
+<span id="cb17-6"><a href="#cb17-6"></a>    <span class="at">control =</span> <span class="fu">control_bag</span>(<span class="at">allow_parallel =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb17-7"><a href="#cb17-7"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb17-8"><a href="#cb17-8"></a>  <span class="fu">set_mode</span>(<span class="at">mode =</span> <span class="st">"regression"</span>) </span>
+<span id="cb17-9"><a href="#cb17-9"></a></span>
+<span id="cb17-10"><a href="#cb17-10"></a>bagged_trees_mod_wf <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span></span>
+<span id="cb17-11"><a href="#cb17-11"></a>  <span class="fu">add_recipe</span>(<span class="at">recipe =</span> dt_rec) <span class="sc">|&gt;</span></span>
+<span id="cb17-12"><a href="#cb17-12"></a>  <span class="fu">add_model</span>(<span class="at">spec =</span> bagged_trees_mod)</span>
+<span id="cb17-13"><a href="#cb17-13"></a></span>
+<span id="cb17-14"><a href="#cb17-14"></a>bagged_trees_resamples <span class="ot">&lt;-</span> bagged_trees_mod_wf <span class="sc">|&gt;</span></span>
+<span id="cb17-15"><a href="#cb17-15"></a>  <span class="fu">fit_resamples</span>(<span class="at">resamples =</span> pdb_folds)</span>
+<span id="cb17-16"><a href="#cb17-16"></a></span>
+<span id="cb17-17"><a href="#cb17-17"></a><span class="fu">collect_metrics</span>(bagged_trees_resamples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 6
   .metric .estimator  mean     n std_err .config             
   &lt;chr&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;               
-1 rmse    standard   5.03      5 0.0392  Preprocessor1_Model1
-2 rsq     standard   0.541     5 0.00483 Preprocessor1_Model1</code></pre>
+1 rmse    standard   4.81      5 0.0407  Preprocessor1_Model1
+2 rsq     standard   0.580     5 0.00188 Preprocessor1_Model1</code></pre>
 </div>
 </div>
 </section>
@@ -1024,7 +1031,7 @@ Rel_Child_Under_6_ACS_13_17              Males_ACS_13_17
 <span id="cb20-5"><a href="#cb20-5"></a><span class="co"># we selected these hyperparameters with tuning and cross validation</span></span>
 <span id="cb20-6"><a href="#cb20-6"></a>rf_mod <span class="ot">&lt;-</span> <span class="fu">rand_forest</span>(</span>
 <span id="cb20-7"><a href="#cb20-7"></a>  <span class="at">trees =</span> <span class="dv">200</span>,</span>
-<span id="cb20-8"><a href="#cb20-8"></a>  <span class="at">mtry =</span> <span class="dv">11</span>,</span>
+<span id="cb20-8"><a href="#cb20-8"></a>  <span class="at">mtry =</span> <span class="dv">15</span>,</span>
 <span id="cb20-9"><a href="#cb20-9"></a>  <span class="at">min_n =</span> <span class="dv">4</span></span>
 <span id="cb20-10"><a href="#cb20-10"></a>) <span class="sc">|&gt;</span></span>
 <span id="cb20-11"><a href="#cb20-11"></a>  <span class="fu">set_mode</span>(<span class="at">mode =</span> <span class="st">"regression"</span>) <span class="sc">|&gt;</span></span>
@@ -1049,8 +1056,8 @@ Rel_Child_Under_6_ACS_13_17              Males_ACS_13_17
 <pre><code># A tibble: 2 × 6
   .metric .estimator  mean     n std_err .config             
   &lt;chr&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;               
-1 rmse    standard   4.51      5 0.0460  Preprocessor1_Model1
-2 rsq     standard   0.631     5 0.00568 Preprocessor1_Model1</code></pre>
+1 rmse    standard   4.34      5 0.0365  Preprocessor1_Model1
+2 rsq     standard   0.658     5 0.00145 Preprocessor1_Model1</code></pre>
 </div>
 </div>
 <section id="out-of-bag-error-estimation" class="level3" data-number="21.5.1">
@@ -1332,50 +1339,57 @@ Warning
 <span id="cb31-13"><a href="#cb31-13"></a><span class="co"># plan for parallelization</span></span>
 <span id="cb31-14"><a href="#cb31-14"></a><span class="fu">plan</span>(cluster, <span class="at">workers =</span> cl)</span>
 <span id="cb31-15"><a href="#cb31-15"></a></span>
-<span id="cb31-16"><a href="#cb31-16"></a>xgb_spec <span class="ot">&lt;-</span> <span class="fu">boost_tree</span>(</span>
-<span id="cb31-17"><a href="#cb31-17"></a>  <span class="at">trees =</span> <span class="dv">1000</span>,</span>
-<span id="cb31-18"><a href="#cb31-18"></a>  <span class="at">tree_depth =</span> <span class="fu">tune</span>(), <span class="at">min_n =</span> <span class="fu">tune</span>(),</span>
-<span id="cb31-19"><a href="#cb31-19"></a>  <span class="at">loss_reduction =</span> <span class="fu">tune</span>(),                     <span class="do">## first three: model complexity</span></span>
-<span id="cb31-20"><a href="#cb31-20"></a>  <span class="at">sample_size =</span> <span class="fu">tune</span>(), <span class="at">mtry =</span> <span class="fu">tune</span>(),         <span class="do">## randomness</span></span>
-<span id="cb31-21"><a href="#cb31-21"></a>  <span class="at">learn_rate =</span> <span class="fu">tune</span>()                          <span class="do">## step size</span></span>
-<span id="cb31-22"><a href="#cb31-22"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb31-23"><a href="#cb31-23"></a>  <span class="fu">set_engine</span>(<span class="st">"xgboost"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb31-24"><a href="#cb31-24"></a>  <span class="fu">set_mode</span>(<span class="st">"regression"</span>)</span>
-<span id="cb31-25"><a href="#cb31-25"></a></span>
-<span id="cb31-26"><a href="#cb31-26"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb31-27"><a href="#cb31-27"></a>xgb_grid <span class="ot">&lt;-</span> <span class="fu">grid_latin_hypercube</span>(</span>
-<span id="cb31-28"><a href="#cb31-28"></a>  <span class="fu">tree_depth</span>(),</span>
-<span id="cb31-29"><a href="#cb31-29"></a>  <span class="fu">min_n</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">10</span>)),</span>
-<span id="cb31-30"><a href="#cb31-30"></a>  <span class="fu">loss_reduction</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="sc">-</span><span class="dv">3</span>)),</span>
-<span id="cb31-31"><a href="#cb31-31"></a>  <span class="at">sample_size =</span> <span class="fu">sample_prop</span>(),</span>
-<span id="cb31-32"><a href="#cb31-32"></a>  <span class="fu">mtry</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>)),</span>
-<span id="cb31-33"><a href="#cb31-33"></a>  <span class="fu">learn_rate</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="sc">-</span><span class="dv">1</span>)),</span>
-<span id="cb31-34"><a href="#cb31-34"></a>  <span class="at">size =</span> <span class="dv">30</span></span>
-<span id="cb31-35"><a href="#cb31-35"></a>)</span>
-<span id="cb31-36"><a href="#cb31-36"></a></span>
-<span id="cb31-37"><a href="#cb31-37"></a>xgb_wf <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span></span>
-<span id="cb31-38"><a href="#cb31-38"></a>  <span class="fu">add_recipe</span>(rf_rec) <span class="sc">|&gt;</span></span>
-<span id="cb31-39"><a href="#cb31-39"></a>  <span class="fu">add_model</span>(xgb_spec)</span>
-<span id="cb31-40"><a href="#cb31-40"></a></span>
-<span id="cb31-41"><a href="#cb31-41"></a>xgb_resamples <span class="ot">&lt;-</span> <span class="fu">tune_grid</span>(</span>
-<span id="cb31-42"><a href="#cb31-42"></a>  xgb_wf,</span>
-<span id="cb31-43"><a href="#cb31-43"></a>  <span class="at">resamples =</span> pdb_folds,</span>
-<span id="cb31-44"><a href="#cb31-44"></a>  <span class="at">grid =</span> xgb_grid</span>
-<span id="cb31-45"><a href="#cb31-45"></a>)</span>
-<span id="cb31-46"><a href="#cb31-46"></a></span>
-<span id="cb31-47"><a href="#cb31-47"></a><span class="fu">collect_metrics</span>(xgb_resamples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb31-16"><a href="#cb31-16"></a><span class="co"># raise the limit on data sent to each worker from 500 MiB to 3 GiB</span></span>
+<span id="cb31-17"><a href="#cb31-17"></a><span class="fu">options</span>(<span class="at">future.globals.maxSize =</span> <span class="dv">3</span> <span class="sc">*</span> <span class="dv">1024</span><span class="sc">^</span><span class="dv">3</span>)</span>
+<span id="cb31-18"><a href="#cb31-18"></a></span>
+<span id="cb31-19"><a href="#cb31-19"></a>xgb_spec <span class="ot">&lt;-</span> <span class="fu">boost_tree</span>(</span>
+<span id="cb31-20"><a href="#cb31-20"></a>  <span class="at">trees =</span> <span class="dv">1000</span>,</span>
+<span id="cb31-21"><a href="#cb31-21"></a>  <span class="at">tree_depth =</span> <span class="fu">tune</span>(), <span class="at">min_n =</span> <span class="fu">tune</span>(),</span>
+<span id="cb31-22"><a href="#cb31-22"></a>  <span class="at">loss_reduction =</span> <span class="fu">tune</span>(),                     <span class="do">## first three: model complexity</span></span>
+<span id="cb31-23"><a href="#cb31-23"></a>  <span class="at">sample_size =</span> <span class="fu">tune</span>(), <span class="at">mtry =</span> <span class="fu">tune</span>(),         <span class="do">## randomness</span></span>
+<span id="cb31-24"><a href="#cb31-24"></a>  <span class="at">learn_rate =</span> <span class="fu">tune</span>()                          <span class="do">## step size</span></span>
+<span id="cb31-25"><a href="#cb31-25"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb31-26"><a href="#cb31-26"></a>  <span class="fu">set_engine</span>(<span class="st">"xgboost"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb31-27"><a href="#cb31-27"></a>  <span class="fu">set_mode</span>(<span class="st">"regression"</span>)</span>
+<span id="cb31-28"><a href="#cb31-28"></a></span>
+<span id="cb31-29"><a href="#cb31-29"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb31-30"><a href="#cb31-30"></a>xgb_grid <span class="ot">&lt;-</span> <span class="fu">grid_latin_hypercube</span>(</span>
+<span id="cb31-31"><a href="#cb31-31"></a>  <span class="fu">tree_depth</span>(),</span>
+<span id="cb31-32"><a href="#cb31-32"></a>  <span class="fu">min_n</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">10</span>)),</span>
+<span id="cb31-33"><a href="#cb31-33"></a>  <span class="fu">loss_reduction</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="sc">-</span><span class="dv">3</span>)),</span>
+<span id="cb31-34"><a href="#cb31-34"></a>  <span class="at">sample_size =</span> <span class="fu">sample_prop</span>(),</span>
+<span id="cb31-35"><a href="#cb31-35"></a>  <span class="fu">mtry</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>)),</span>
+<span id="cb31-36"><a href="#cb31-36"></a>  <span class="fu">learn_rate</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="sc">-</span><span class="dv">1</span>)),</span>
+<span id="cb31-37"><a href="#cb31-37"></a>  <span class="at">size =</span> <span class="dv">30</span></span>
+<span id="cb31-38"><a href="#cb31-38"></a>)</span>
+<span id="cb31-39"><a href="#cb31-39"></a></span>
+<span id="cb31-40"><a href="#cb31-40"></a>xgb_wf <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span></span>
+<span id="cb31-41"><a href="#cb31-41"></a>  <span class="fu">add_recipe</span>(rf_rec) <span class="sc">|&gt;</span></span>
+<span id="cb31-42"><a href="#cb31-42"></a>  <span class="fu">add_model</span>(xgb_spec)</span>
+<span id="cb31-43"><a href="#cb31-43"></a></span>
+<span id="cb31-44"><a href="#cb31-44"></a>xgb_resamples <span class="ot">&lt;-</span> <span class="fu">tune_grid</span>(</span>
+<span id="cb31-45"><a href="#cb31-45"></a>  xgb_wf,</span>
+<span id="cb31-46"><a href="#cb31-46"></a>  <span class="at">resamples =</span> pdb_folds,</span>
+<span id="cb31-47"><a href="#cb31-47"></a>  <span class="at">grid =</span> xgb_grid</span>
+<span id="cb31-48"><a href="#cb31-48"></a>)</span>
+<span id="cb31-49"><a href="#cb31-49"></a></span>
+<span id="cb31-50"><a href="#cb31-50"></a><span class="co"># shut down the parallel workers</span></span>
+<span id="cb31-51"><a href="#cb31-51"></a><span class="fu">plan</span>(sequential)</span>
+<span id="cb31-52"><a href="#cb31-52"></a><span class="fu">stopCluster</span>(cl)</span>
+<span id="cb31-53"><a href="#cb31-53"></a></span>
+<span id="cb31-54"><a href="#cb31-54"></a><span class="fu">collect_metrics</span>(xgb_resamples)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1"></a><span class="co"># hyperparameters selected with cross validation and tuning</span></span>
 <span id="cb32-2"><a href="#cb32-2"></a>xgb_spec <span class="ot">&lt;-</span> <span class="fu">boost_tree</span>(</span>
 <span id="cb32-3"><a href="#cb32-3"></a>  <span class="at">trees =</span> <span class="dv">1000</span>,</span>
-<span id="cb32-4"><a href="#cb32-4"></a>  <span class="at">tree_depth =</span> <span class="dv">12</span>, </span>
-<span id="cb32-5"><a href="#cb32-5"></a>  <span class="at">min_n =</span> <span class="dv">8</span>,</span>
-<span id="cb32-6"><a href="#cb32-6"></a>  <span class="at">loss_reduction =</span> <span class="fl">0.00007778243</span>,                     </span>
-<span id="cb32-7"><a href="#cb32-7"></a>  <span class="at">sample_size =</span> <span class="fl">0.7604136</span>, </span>
-<span id="cb32-8"><a href="#cb32-8"></a>  <span class="at">mtry =</span> <span class="dv">8</span>,         </span>
-<span id="cb32-9"><a href="#cb32-9"></a>  <span class="at">learn_rate =</span> <span class="fl">0.01237174241</span>                      </span>
+<span id="cb32-4"><a href="#cb32-4"></a>  <span class="at">tree_depth =</span> <span class="dv">10</span>, </span>
+<span id="cb32-5"><a href="#cb32-5"></a>  <span class="at">min_n =</span> <span class="dv">7</span>,</span>
+<span id="cb32-6"><a href="#cb32-6"></a>  <span class="at">loss_reduction =</span> <span class="fl">0.0000534</span>,                     </span>
+<span id="cb32-7"><a href="#cb32-7"></a>  <span class="at">sample_size =</span> <span class="fl">0.511</span>, </span>
+<span id="cb32-8"><a href="#cb32-8"></a>  <span class="at">mtry =</span> <span class="dv">9</span>,         </span>
+<span id="cb32-9"><a href="#cb32-9"></a>  <span class="at">learn_rate =</span> <span class="fl">0.0182</span>                      </span>
 <span id="cb32-10"><a href="#cb32-10"></a>) <span class="sc">|&gt;</span></span>
 <span id="cb32-11"><a href="#cb32-11"></a>  <span class="fu">set_engine</span>(<span class="st">"xgboost"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb32-12"><a href="#cb32-12"></a>  <span class="fu">set_mode</span>(<span class="st">"regression"</span>)</span>
@@ -1416,8 +1430,8 @@ There were issues with some computations   A: x5</code></pre>
 <pre><code># A tibble: 2 × 6
   .metric .estimator  mean     n std_err .config             
   &lt;chr&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;               
-1 rmse    standard   4.40      5 0.0480  Preprocessor1_Model1
-2 rsq     standard   0.648     5 0.00583 Preprocessor1_Model1</code></pre>
+1 rmse    standard   4.25      5 0.0293  Preprocessor1_Model1
+2 rsq     standard   0.671     5 0.00130 Preprocessor1_Model1</code></pre>
 </div>
 </div>
 </section>
@@ -1442,11 +1456,11 @@ There were issues with some computations   A: x5</code></pre>
 <pre><code># A tibble: 5 × 7
   model             .metric .estimator  mean     n std_err .config             
   &lt;chr&gt;             &lt;chr&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;               
-1 Linear regression rmse    standard    5.33     5  0.0580 Preprocessor1_Model1
-2 Regression trees  rmse    standard    5.30     5  0.0334 Preprocessor1_Model1
-3 Bagged trees      rmse    standard    5.03     5  0.0392 Preprocessor1_Model1
-4 Random forest     rmse    standard    4.51     5  0.0460 Preprocessor1_Model1
-5 XGBoost           rmse    standard    4.40     5  0.0480 Preprocessor1_Model1</code></pre>
+1 Linear regression rmse    standard    4.76     5  0.0411 Preprocessor1_Model1
+2 Regression trees  rmse    standard    5.03     5  0.0389 Preprocessor1_Model1
+3 Bagged trees      rmse    standard    4.81     5  0.0407 Preprocessor1_Model1
+4 Random forest     rmse    standard    4.34     5  0.0365 Preprocessor1_Model1
+5 XGBoost           rmse    standard    4.25     5  0.0293 Preprocessor1_Model1</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1"></a><span class="fu">bind_rows</span>(</span>
 <span id="cb44-2"><a href="#cb44-2"></a>  <span class="st">`</span><span class="at">Linear regression</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">collect_metrics</span>(lm_resamples) <span class="sc">|&gt;</span></span>
@@ -1465,11 +1479,11 @@ There were issues with some computations   A: x5</code></pre>
 <pre><code># A tibble: 5 × 7
   model             .metric .estimator  mean     n std_err .config             
   &lt;chr&gt;             &lt;chr&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;               
-1 Linear regression rsq     standard   0.485     5 0.00906 Preprocessor1_Model1
-2 Regression trees  rsq     standard   0.490     5 0.00384 Preprocessor1_Model1
-3 Bagged trees      rsq     standard   0.541     5 0.00483 Preprocessor1_Model1
-4 Random forest     rsq     standard   0.631     5 0.00568 Preprocessor1_Model1
-5 XGBoost           rsq     standard   0.648     5 0.00583 Preprocessor1_Model1</code></pre>
+1 Linear regression rsq     standard   0.586     5 0.00242 Preprocessor1_Model1
+2 Regression trees  rsq     standard   0.538     5 0.00206 Preprocessor1_Model1
+3 Bagged trees      rsq     standard   0.580     5 0.00188 Preprocessor1_Model1
+4 Random forest     rsq     standard   0.658     5 0.00145 Preprocessor1_Model1
+5 XGBoost           rsq     standard   0.671     5 0.00130 Preprocessor1_Model1</code></pre>
 </div>
 </div>
 

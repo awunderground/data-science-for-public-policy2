@@ -323,13 +323,26 @@ remotes::install_github("wmgeolab/rgeoboundaries")
 The `rgeoboundaries` package can provide boundaries for countries at different administrative division levels. For example, here we obtain the adm1 boundaries (the first subnational level) for Bangladesh. The `type` argument of the `geoboundaries()` function can be set to obtain a simplified version of the boundaries.
 
 ```{r}
+#| eval: false
+
 library(rgeoboundaries)
 
 bangladesh <- geoboundaries(
-  country = "Bangladesh", 
+  country = "Bangladesh",
   adm_lvl = "adm1",
   type = "SSCGS" # Simplified Single Country Globally Standardized
-) 
+)
+
+```
+
+As of December 2026, `geoboundaries()` returns an error because the geoBoundaries download files changed. Instead, we can pull the same simplified boundaries directly from the geoBoundaries API. In the URL, `BGD` is the ISO code for Bangladesh and `ADM1` is the administrative level.
+
+```{r}
+metadata <- jsonlite::fromJSON(
+  "https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM1/"
+)
+
+bangladesh <- st_read(metadata$simplifiedGeometryGeoJSON, quiet = TRUE)
 
 ggplot(data = bangladesh) +
   geom_sf()
